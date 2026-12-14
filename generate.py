@@ -1,13 +1,4 @@
 #!/usr/bin/env python3
-"""Generate a Catppuccin theme for every flavor and accent from src/theme.
-
-Usage: python3 -I generate.py [out-dir]    (default: dist/themes)
-
-In CSS, JavaScript and SVG files, @name@ becomes a hex colour and @name-rgb@
-becomes "r,g,b". @accent@ is the accent colour of the theme being built. In PNG
-files the two marker colours of the template images are replaced by theme
-colours.
-"""
 
 import re
 import shutil
@@ -16,8 +7,9 @@ import sys
 import zlib
 from pathlib import Path
 
+
 ROOT = Path(__file__).resolve().parent
-TEMPLATE = ROOT / "src" / "theme"
+TEMPLATE = ROOT / "template"
 THEMES = ROOT / "dist" / "themes"
 
 # https://github.com/catppuccin/palette
@@ -156,7 +148,9 @@ def mix(a, b, t):
 def contrast(a, b):
     def lum(h):
         c = [x / 255 for x in rgb(h)]
-        r, g, b_ = (x / 12.92 if x <= 0.03928 else ((x + 0.055) / 1.055) ** 2.4 for x in c)
+        r, g, b_ = (
+            x / 12.92 if x <= 0.03928 else ((x + 0.055) / 1.055) ** 2.4 for x in c
+        )
         return 0.2126 * r + 0.7152 * g + 0.0722 * b_
 
     hi, lo = sorted((lum(a), lum(b)), reverse=True)
@@ -214,7 +208,10 @@ def read_png(data):
     raw, stride = zlib.decompress(idat), w * 4
     out, prev = bytearray(), bytearray(stride)
     for y in range(h):
-        f, line = raw[y * (stride + 1)], bytearray(raw[y * (stride + 1) + 1 : (y + 1) * (stride + 1)])
+        f, line = (
+            raw[y * (stride + 1)],
+            bytearray(raw[y * (stride + 1) + 1 : (y + 1) * (stride + 1)]),
+        )
         for i in range(stride):
             a = line[i - 4] if i >= 4 else 0
             b, c = prev[i], prev[i - 4] if i >= 4 else 0
@@ -227,7 +224,9 @@ def read_png(data):
             elif f == 4:
                 p = a + b - c
                 pa, pb, pc = abs(p - a), abs(p - b), abs(p - c)
-                line[i] = (line[i] + (a if pa <= pb and pa <= pc else b if pb <= pc else c)) & 255
+                line[i] = (
+                    line[i] + (a if pa <= pb and pa <= pc else b if pb <= pc else c)
+                ) & 255
         out += line
         prev = line
     return w, h, out
@@ -235,7 +234,12 @@ def read_png(data):
 
 def write_png(w, h, pixels):
     def chunk(kind, body):
-        return struct.pack(">I", len(body)) + kind + body + struct.pack(">I", zlib.crc32(kind + body))
+        return (
+            struct.pack(">I", len(body))
+            + kind
+            + body
+            + struct.pack(">I", zlib.crc32(kind + body))
+        )
 
     raw = b"".join(b"\0" + bytes(pixels[y * w * 4 : (y + 1) * w * 4]) for y in range(h))
     return (
@@ -267,7 +271,13 @@ def build(flavor, accent, out):
     p = palette(flavor, accent)
     values = {k: "#" + v for k, v in p.items()}
     values.update({k + "-rgb": ",".join(map(str, rgb(v))) for k, v in p.items()})
-    values.update({"base-hex": p["base"], "theme": name, "flavor": flavor.replace("frappe", "Frappé").title()})
+    values.update(
+        {
+            "base-hex": p["base"],
+            "theme": name,
+            "flavor": flavor.replace("frappe", "Frappé").title(),
+        }
+    )
 
     def sub(m):
         if m[1] not in values:
@@ -277,7 +287,9 @@ def build(flavor, accent, out):
     for f in sorted(dst.rglob("*")):
         if f.suffix in (".css", ".js") or f.name == "icon-logo.svg":
             text = f.read_bytes().decode("utf-8", "surrogateescape")
-            f.write_bytes(re.sub(r"@([a-z0-9-]+)@", sub, text).encode("utf-8", "surrogateescape"))
+            f.write_bytes(
+                re.sub(r"@([a-z0-9-]+)@", sub, text).encode("utf-8", "surrogateescape")
+            )
         elif f.suffix == ".png":
             recolour_png(f, p)
 
