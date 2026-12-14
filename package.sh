@@ -1,14 +1,12 @@
 #!/usr/bin/env bash
-# Generate every theme, then build the release tarballs and SHA256SUMS.
-# Usage: scripts/package-release.sh            (output goes to dist/)
-# Needs: bash, python3, GNU tar, gzip, sha256sum, node (optional, syntax check only).
+
 set -euo pipefail
 
-ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+ROOT="$(dirname "${BASH_SOURCE[0]}")"
 DIST="$ROOT/dist"
 STAGE="$(mktemp -d)"
 trap 'rm -rf "$STAGE"' EXIT
-# Fixed timestamp so the same input gives the same tarball.
+
 MTIME="${SOURCE_DATE_EPOCH:-$(git -C "$ROOT" log -1 --format=%ct 2>/dev/null || echo 0)}"
 
 mkdir -p "$DIST"
@@ -30,6 +28,7 @@ for dst in "$STAGE"/catppuccin-*; do
   if grep -rIl "vicuna" "$dst" >/dev/null 2>&1; then
     echo "$t: leftover 'vicuna' path" >&2; exit 1
   fi
+  
   # Every url(...) in main.css must point to a file in this theme.
   grep -o 'url("\?[^)"]*' "$dst/build/css/main.css" | sed 's/url("\?//; s/[?#].*//' | sort -u |
     while read -r u; do
@@ -52,4 +51,3 @@ for dst in "$STAGE"/catppuccin-*; do
 done
 
 (cd "$DIST" && sha256sum opnsense-theme-*.tar.gz >SHA256SUMS && sha256sum -c SHA256SUMS)
-echo "Done: $DIST"

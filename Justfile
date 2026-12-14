@@ -8,7 +8,7 @@ generate out="dist/themes":
 
 # Build the release tarballs and SHA256SUMS in dist/
 package:
-    scripts/package-release.sh
+    ./package.sh
 
 # Report low-contrast rules in the generated CSS
 a11y *themes: generate
