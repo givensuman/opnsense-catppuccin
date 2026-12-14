@@ -1,0 +1,10 @@
+{
+  "files": { "includes": ["a11y/**/*.js"] },
+  "formatter": { "indentStyle": "space", "indentWidth": 2, "lineWidth": 120 },
+  "linter": {
+    "rules": {
+      "correctness": { "noUnusedVariables": "off" },
+      "style": { "useTemplate": "off" }
+    }
+  }
+}

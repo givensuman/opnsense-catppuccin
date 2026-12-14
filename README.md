@@ -1,111 +1,69 @@
 <div align="center">
 
-# OPNsense themes by ariamis
+# Catppuccin for OPNsense
 
-**Nine dark themes for the OPNsense web GUI.**
+**[Catppuccin](https://catppuccin.com) themes for the OPNsense web GUI.**
 
-Dracula · Night City · Tokyo Night · Retro Phosphor · bundled fonts · themed charts and logos · no core files modified
-
-[![release](https://img.shields.io/github/v/release/ariamis/opnsense-themes?label=release&color=blue)](https://github.com/ariamis/opnsense-themes/releases/latest)
-[![downloads](https://img.shields.io/github/downloads/ariamis/opnsense-themes/total?label=downloads&color=blue)](https://github.com/ariamis/opnsense-themes/releases)
-[![GitHub Stars](https://img.shields.io/github/stars/ariamis/opnsense-themes?style=social)](https://github.com/ariamis/opnsense-themes/stargazers)
-[![license](https://img.shields.io/github/license/ariamis/opnsense-themes?label=license&color=blue)](LICENSE)
-[![OPNsense](https://img.shields.io/badge/OPNsense-26.7-d94f00)](https://opnsense.org/)
-[![Ko-fi](https://img.shields.io/badge/Ko--fi-support%20me-ff5e5b?logo=ko-fi&logoColor=white)](https://ko-fi.com/helcipher)
-
-[Screenshots](#screenshots) · [Themes](#themes) · [Install](#install-manual-over-ssh) · [Uninstall](#uninstall) · [Firmware updates](#after-a-firmware-update) · [Build](#build-it-yourself) · [Releases](https://github.com/ariamis/opnsense-themes/releases)
+Latte · Frappé · Macchiato · Mocha · bundled fonts · themed charts and logos · no core files modified
 
 </div>
 
-Nine dark themes for the OPNsense web interface. They are plain theme folders: nothing in OPNsense core is modified, and each one can be removed by selecting another theme and deleting its folder.
+Themes for the OPNsense web interface in every Catppuccin flavor and accent color. They are plain theme folders: nothing in OPNsense core is modified, and each one can be removed by selecting another theme and deleting its folder.
 
-Tested on OPNsense 26.7.9_1 (FreeBSD 15.1). Other versions are untested. These are manual, unsupported theme installs, not an official OPNsense package. Try them on a non-production firewall first, and back up your configuration before copying files into `/usr/local/opnsense/www/themes/`.
-
-Download the tarballs and `SHA256SUMS` from the [Releases page](https://github.com/ariamis/opnsense-themes/releases/latest).
-
-## Screenshots
-
-Dashboard and login page of each theme. Hostnames, IP addresses and device names in the dashboard screenshots are blurred.
-
-The three `-rajdhani` themes (`dracula-rajdhani`, `tokyonight-rajdhani`, `retrophosphor-rajdhani`) look the same as their Inter counterparts except for the font, so they have no screenshots of their own.
-
-| Theme | Dashboard | Login |
-|---|---|---|
-| `dracula-inter` | ![dracula-inter dashboard](screenshots/opnsense-theme-dracula-inter-dashboard.png) | ![dracula-inter login](screenshots/opnsense-theme-dracula-inter-login.png) |
-| `dracula-macos` | ![dracula-macos dashboard](screenshots/opnsense-theme-dracula-macos-dashboard.png) | ![dracula-macos login](screenshots/opnsense-theme-dracula-macos-login.png) |
-| `nightcity` | ![nightcity dashboard](screenshots/opnsense-theme-night-city-dashboard.png) | ![nightcity login](screenshots/opnsense-theme-night-city-login.png) |
-| `tokyonight` | ![tokyonight dashboard](screenshots/opnsense-theme-tokyo-night-dashboard.png) | ![tokyonight login](screenshots/opnsense-theme-tokyo-night-login.png) |
-| `retrophosphor` | ![retrophosphor dashboard](screenshots/opnsense-theme-retro-phosphor-dashboard.png) | ![retrophosphor login](screenshots/opnsense-theme-retro-phosphor-login.png) |
-| `retrophosphor-amber` | ![retrophosphor-amber dashboard](screenshots/opnsense-theme-retro-phosphor-amber-dashboard.png) | ![retrophosphor-amber login](screenshots/opnsense-theme-retro-phosphor-amber-login.png) |
+This is a fork of [ariamis/opnsense-themes](https://github.com/ariamis/opnsense-themes), which was tested on OPNsense 26.7. The Catppuccin themes have only been checked in a browser against a sample page, not yet on a running firewall. They are manual, unsupported theme installs, not an official OPNsense or Catppuccin package. Try them on a non-production firewall first, and back up your configuration before copying files into `/usr/local/opnsense/www/themes/`.
 
 ## Themes
 
-| Theme | Palette | Fonts |
-|---|---|---|
-| `dracula-inter` | Dracula | Inter and Fira Code (bundled) |
-| `dracula-rajdhani` | Dracula | Rajdhani and Fira Code (bundled). Same as `dracula-inter` with the Night City font |
-| `dracula-macos` | Dracula | System font stack (no Inter, Fira Code or Apple fonts bundled) |
-| `nightcity` | Night City (black, yellow, cyan, red) | Rajdhani, Orbitron and Fira Code (bundled) |
-| `tokyonight` | Tokyo Night (Night variant) | Inter and Fira Code (bundled) |
-| `tokyonight-rajdhani` | Tokyo Night (Night variant) | Rajdhani and Fira Code (bundled). Same as `tokyonight` with the Night City font |
-| `retrophosphor` | Retro Phosphor (green phosphor on near-black) | Inter and Fira Code (bundled) |
-| `retrophosphor-rajdhani` | Retro Phosphor (green phosphor on near-black) | Rajdhani and Fira Code (bundled). Same as `retrophosphor` with the Night City font |
-| `retrophosphor-amber` | Amber, orange and red on near-black, terminal style | Fira Code (bundled) |
+Each theme is named `catppuccin-<flavor>-<accent>`, for example `catppuccin-mocha-mauve`.
 
-Notes on fonts:
+- Flavors: `latte` (light), `frappe`, `macchiato`, `mocha` (dark)
+- Accents: `rosewater`, `flamingo`, `pink`, `mauve`, `red`, `maroon`, `peach`, `yellow`, `green`, `teal`, `sky`, `sapphire`, `blue`, `lavender`
 
-- `dracula-macos` uses the system font stack. SF Pro is shown only on Apple devices (macOS and iOS browsers). On Windows and Linux it falls back to Helvetica Neue, Helvetica or Arial. No Apple or SF Pro font files are bundled, and none can be, because of Apple's licence.
-- Every theme, including `dracula-macos`, still contains the Source Sans Pro and Glyphicons Halflings font files inherited from the base OPNsense theme.
-- All bundled fonts except Glyphicons are under the SIL Open Font License. The licence texts are in each theme's `build/fonts` folder. See [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) for the exact fonts in each theme.
+The accent colors links, focus, primary buttons, the logo and the first chart series. All themes use Inter and Fira Code (bundled), and contain the Source Sans Pro and Glyphicons Halflings font files inherited from the base OPNsense theme.
+
+To keep text readable, some palette colours are adjusted: they are darkened (noticeably so in Latte) or lightened only as far as needed to reach a 4.5:1 contrast ratio.
 
 ## What is different from a normal theme
 
-- `retrophosphor` and `retrophosphor-amber` have a terminal look: scanlines over the page and a blinking cursor after the page title (the blinking stops if your system asks for reduced motion).
 - Charts follow the theme. Each theme ships a small `build/js/theme.js` that recolours the Chart.js widgets (interface statistics, firewall, memory, disk, traffic graph, thermal sensors) and the Smoothie CPU graph. CSS alone cannot do this because these charts are drawn on a canvas.
 - The Memory and Disk gauges are fixed so their detail line (for example `1362 / 32486 MB`) is no longer cut off when the font is wider than the default.
 
 ## Install (manual, over SSH)
 
-1. Enable SSH in System > Settings > Administration and log in as root or as a user with sudo.
-2. Copy the tarball for the theme you want to the firewall, for example with `scp`.
-3. Extract it into the themes folder. This creates `/usr/local/opnsense/www/themes/<name>/`:
+1. Download the tarball for your theme from the [releases page](https://github.com/givensuman/opnsense-catppuccin/releases), or [build it yourself](#build-it-yourself).
+2. Enable SSH in System > Settings > Administration and log in as root or as a user with sudo.
+3. Copy the tarball for the theme you want to the firewall, for example with `scp`.
+4. Extract it into the themes folder. This creates `/usr/local/opnsense/www/themes/<name>/`:
 
    ```
-   tar -xzf opnsense-theme-tokyonight.tar.gz -C /usr/local/opnsense/www/themes/
-   chown -R root:wheel /usr/local/opnsense/www/themes/tokyonight
+   tar -xzf opnsense-theme-catppuccin-mocha-mauve.tar.gz -C /usr/local/opnsense/www/themes/
+   chown -R root:wheel /usr/local/opnsense/www/themes/catppuccin-mocha-mauve
    ```
 
-4. Select the theme in System > Settings > General > Theme and save.
-5. Hard-refresh the browser (Ctrl+Shift+R).
+5. Select the theme in System > Settings > General > Theme and save.
+6. Hard-refresh the browser (Ctrl+Shift+R).
 
-Optional: compare the file with `SHA256SUMS` first, for example with `sha256 opnsense-theme-tokyonight.tar.gz` on the firewall.
+Optional: compare the file with `SHA256SUMS` first, for example with `sha256 opnsense-theme-catppuccin-mocha-mauve.tar.gz` on the firewall.
 
 ## Uninstall
 
-Select another theme in System > Settings > General, then check the exact folder name:
+Select another theme in System > Settings > General, then delete only the folder of the theme you installed:
 
 ```
-ls /usr/local/opnsense/www/themes/
-```
-
-Delete only the folder of the theme you installed, for example `tokyonight`. Do not delete the stock themes.
-
-```
-rm -rf /usr/local/opnsense/www/themes/tokyonight
+rm -rf /usr/local/opnsense/www/themes/catppuccin-mocha-mauve
 ```
 
 ## After a firmware update
 
-I have not verified whether custom theme folders survive OPNsense firmware updates. After an update, check that the theme can still be selected, and extract the tarball again if its folder is gone.
+It has not been verified whether custom theme folders survive OPNsense firmware updates. After an update, check that the theme can still be selected, and extract the tarball again if its folder is gone.
 
 ## Credits and licences
 
-- Base: derived from the OPNsense 26.7.9 theme files (BSD 2-Clause). See `LICENSE.OPNsense` in each theme. This project is not endorsed by the OPNsense project.
-- Bundled libraries (bootstrap-select, jQuery Bootgrid, normalize.css, NVD3, Tabulator and others) keep their own licences. See [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md). In each theme, `LICENSE.bootstrap-select` is the bootstrap-select licence (MIT).
-- Palettes: [Dracula](https://draculatheme.com) (MIT) and [Tokyo Night](https://github.com/tokyo-night/tokyo-night-vscode-theme) by enkia (MIT). Only the colours are used.
-- **Cyberpunk 2077 inspiration:** the `nightcity` theme uses an independently implemented colour scheme inspired by the visual aesthetic of Cyberpunk 2077. It does not include Cyberpunk 2077 game artwork, logos, proprietary fonts or other game assets. This is an unofficial, independently developed project and is not affiliated with, approved by or endorsed by CD PROJEKT RED. Cyberpunk 2077 and related trademarks belong to their respective owners.
-- Fonts: Inter, Fira Code, Rajdhani and Orbitron are under the SIL Open Font License 1.1. Source Sans Pro (part of the base theme) has its own licence file.
-- The additions in this repository (override CSS and `theme.js`) are released under the BSD 2-Clause licence, see `LICENSE`.
+- Base: derived from the OPNsense 26.7.9 theme files (BSD 2-Clause). This project is not endorsed by the OPNsense project.
+- Licence texts for the OPNsense files, ariamis's additions and the bundled libraries are in the `NOTICE` file of each theme ([source](src/theme/NOTICE)).
+- Palette: [Catppuccin](https://github.com/catppuccin/palette) (MIT). Only the colours are used.
+- Fonts: Inter and Fira Code are under the SIL Open Font License 1.1. Source Sans Pro (part of the base theme) has its own licence file.
+- Themes by [ariamis](https://github.com/ariamis/opnsense-themes), recoloured here. Changes made in this repository are under the MIT licence, see `LICENSE`.
 
 ## After installing or updating a theme
 
@@ -113,29 +71,39 @@ OPNsense serves the theme files with the same address every time, so your browse
 
 ## Build it yourself
 
-There is nothing to compile: the theme folders in `themes/` already contain the finished CSS and JavaScript (the stock OPNsense SCSS was removed in 1.0.1, because it never produced the themed CSS). "Building" means checking the files and packing each theme into an installable tarball. You get the same archives as on the Releases page.
+With [Nix](https://nixos.org), `nix develop` (or direnv) provides every tool used below. Without it, packaging needs Linux (or WSL / macOS with GNU tar) with `bash`, `python3`, GNU `tar`, `gzip` and `sha256sum`; `node` is optional (it only adds a JavaScript syntax check).
 
-You need a Linux machine (or WSL / macOS with GNU tar) with `bash`, GNU `tar`, `gzip`, `sha256sum`. `node` is optional (it only adds a JavaScript syntax check). `git` is optional.
+```
+git clone https://github.com/givensuman/opnsense-catppuccin.git
+cd opnsense-catppuccin
+just package          # or, without just: scripts/package-release.sh
+```
 
-1. Get the source, either with git or as a ZIP from the green Code button:
+This generates every theme, checks that each font and image referenced by `main.css` exists, checks `theme.js`, and writes `dist/opnsense-theme-<name>.tar.gz` plus `dist/SHA256SUMS`.
 
-   ```
-   git clone https://github.com/ariamis/opnsense-themes.git
-   cd opnsense-themes
-   ```
+## Changing the themes
 
-2. Build:
+- `src/theme/` is the template, and the only place to edit theme files. Colours are written as `@accent@`, `@base@` or `@accent-rgb@`.
+- `generate.py` holds the palette and fills in the template.
+- `a11y/` holds the accessibility checks and the sample page they use.
+- `dist/` is build output and is not committed.
 
-   ```
-   scripts/package-release.sh
-   ```
+Run `just` to list all recipes:
 
-   The script adds the licence notices to each theme, checks that every font and image referenced by `main.css` exists, checks `theme.js`, and writes `dist/opnsense-theme-<name>.tar.gz` plus `dist/SHA256SUMS`. It stops with an error message if anything is missing.
+| Recipe | What it does |
+| --- | --- |
+| `just generate` | Writes the theme folders to `dist/themes/` without packaging them |
+| `just a11y [theme ...]` | Reports low-contrast rules in the generated CSS |
+| `just a11y-browser [theme ...]` | Measures contrast and focus indicators in Chromium (needs Playwright) |
+| `just fmt` | Formats the sources; the theme template is left alone |
+| `just check` | Checks formatting, lints and type-checks |
+| `just clean` | Removes build output |
 
-3. Copy the tarball to the firewall and install it as described under "Install (manual, over SSH)" above, for example:
+## Releasing
 
-   ```
-   scp dist/opnsense-theme-tokyonight.tar.gz you@firewall:/tmp/
-   ```
+Pushing a tag that starts with `v` makes GitHub Actions build the themes and publish a release with the tarballs:
 
-To change a theme, edit the files in `themes/<name>/build/css/main.css` (and `tokenize2.css`, `build/js/theme.js`) and run the script again. The accessibility check used for releases is described in [ACCESSIBILITY.md](ACCESSIBILITY.md): `python3 -I scripts/a11y-browser-check.py` (needs Python 3 with Playwright and Chromium).
+```
+git tag v2.0.0
+git push origin v2.0.0
+```
