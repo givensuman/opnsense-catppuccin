@@ -1,3 +1,5 @@
+![opnsense-catppuccin logo](./assets/logo.png)
+
 # opnsense-catppuccin
 
 ### Install
@@ -20,6 +22,7 @@
 5. Select the theme in System > Settings > General > Theme and save
 6. Refresh your browser
 
+![opnsense-catppuccin screenshot](./assets/screenshot.png)
 
 ### Uninstall
 
@@ -31,4 +34,4 @@ rm -rf /usr/local/opnsense/www/themes/catppuccin-<flavor>-<accent>
 
 ### Acknowledgment
 
-This is a fork of [ariamis/opnsense-themes](https://github.com/ariamis/opnsense-themes) modified to with the [Catppuccin](https://github.com/catppuccin) palette.
+This is a fork of [ariamis/opnsense-themes](https://github.com/ariamis/opnsense-themes) modified to generate themes the [Catppuccin](https://github.com/catppuccin) palette.
