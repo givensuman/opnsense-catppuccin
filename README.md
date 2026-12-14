@@ -1,3 +1,5 @@
+![opnsense-catppuccin logo](./assets/logo.png)
+
 # opnsense-catppuccin
 
 ### Install
@@ -20,6 +22,7 @@
 5. Select the theme in System > Settings > General > Theme and save
 6. Refresh your browser
 
+![opnsense-catppuccin screenshot](./assets/screenshot.png)
 
 ### Uninstall
 
