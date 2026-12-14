@@ -1,26 +1,11 @@
 #!/usr/bin/env python3
-"""Browser-based contrast and focus check for the themes.
-
-Usage: python3 -I a11y/browser_check.py [theme ...]   (default: all generated)
-Needs: python3 playwright with Chromium (development only, not part of the release).
-
-Renders a11y/sample.html (common Bootstrap 3 / OPNsense components) with
-each theme's build/css/main.css and measures, using the real cascade:
-  * text contrast: WCAG ratio against the effective background (4.5:1 for normal
-    text, 3:1 for large text)
-  * placeholder contrast
-  * focus indicators: whether keyboard focus changes outline, shadow, border or
-    background of focusable elements
-
-Limits: this is a sample page, not a live OPNsense page. Elements with a
-background image or gradient are reported as "needs manual check".
-"""
 
 import json
 import sys
 from pathlib import Path
 
 from playwright.sync_api import sync_playwright
+
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent
@@ -60,7 +45,9 @@ def focus_check(page):
     for i, h in enumerate(handles):
         h.evaluate("(e, i) => e.setAttribute('data-a11y-i', i)", i)
     before = {i: h.evaluate(FOCUS_STYLE_JS) for i, h in enumerate(handles)}
-    page.evaluate("() => { document.activeElement && document.activeElement.blur(); window.scrollTo(0,0); }")
+    page.evaluate(
+        "() => { document.activeElement && document.activeElement.blur(); window.scrollTo(0,0); }"
+    )
     page.mouse.move(0, 0)
     missing, seen = [], set()
     for _ in range(len(handles) + 5):
@@ -102,7 +89,13 @@ def main():
             missing, tabbed, total = focus_check(page)
             report[t] = {
                 "checked": len(items),
-                "fail": [{k: (round(v, 2) if isinstance(v, float) else v) for k, v in f.items()} for f in fails],
+                "fail": [
+                    {
+                        k: (round(v, 2) if isinstance(v, float) else v)
+                        for k, v in f.items()
+                    }
+                    for f in fails
+                ],
                 "no_focus_indicator": sorted(set(missing)),
             }
             print("=" * 72)

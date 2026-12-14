@@ -4,6 +4,7 @@ import re
 import sys
 from pathlib import Path
 
+
 ROOT = Path(__file__).resolve().parent.parent
 THEMES = sorted(p.name for p in (ROOT / "dist/themes").glob("catppuccin-*"))
 HEX = re.compile(r"#([0-9a-fA-F]{3}|[0-9a-fA-F]{6})\b")
@@ -93,7 +94,9 @@ def check(theme):
         if (
             ":focus" in sel
             and d.get("outline", "").startswith(("none", "0"))
-            and not any(k in d for k in ("box-shadow", "border-color", "background-color"))
+            and not any(
+                k in d for k in ("box-shadow", "border-color", "background-color")
+            )
         ):
             nofocus.append(sel)
     return page_bg, out, nofocus
@@ -108,7 +111,9 @@ def main():
         print(f"  rules below 4.5:1 (small text): {len(low)}")
         for r, sel, fg, bg, basis in low[:25]:
             print(f"   {r:4.2f}  {fg} on {bg} ({basis})  {sel[:90]}")
-        print(f"  :focus rules that remove the outline with no replacement: {len(nofocus)}")
+        print(
+            f"  :focus rules that remove the outline with no replacement: {len(nofocus)}"
+        )
         for s in nofocus[:10]:
             print(f"   {s[:100]}")
 
